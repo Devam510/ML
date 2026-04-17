@@ -153,7 +153,7 @@ if __name__ == "__main__":
     print("  Grad-CAM Diagnostic Test")
     print("=" * 60)
 
-    MODEL_PATH  = Path("outputs/best_model.h5")
+    MODEL_PATH  = Path("outputs/best_model_finetuned.h5")
     SEARCH_DIRS = [Path("dataset/cancer"), Path("dataset/non-cancer")]
 
     if not MODEL_PATH.exists():

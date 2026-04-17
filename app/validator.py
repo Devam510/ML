@@ -3,12 +3,12 @@ app/validator.py
 ────────────────
 Pre-validation layer using NVIDIA NIM Vision-Language Model.
 
-Uses microsoft/phi-3.5-vision-instruct via the NVIDIA NIM chat completions
+Uses meta/llama-3.2-11b-vision-instruct via the NVIDIA NIM chat completions
 endpoint to determine whether an uploaded image is a valid histopathology /
 microscopic medical image before running the cancer detection pipeline.
 
 API endpoint  : https://integrate.api.nvidia.com/v1/chat/completions
-Model         : microsoft/phi-3.5-vision-instruct
+Model         : meta/llama-3.2-11b-vision-instruct
 Auth          : Bearer <nvapi-...>  (stored in .streamlit/secrets.toml)
 """
 
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # ── NVIDIA NIM settings ───────────────────────────────────────────────────────
 _NIM_URL  = "https://integrate.api.nvidia.com/v1/chat/completions"
-_MODEL    = "microsoft/phi-3.5-vision-instruct"
+_MODEL    = "meta/llama-3.2-11b-vision-instruct"
 _TIMEOUT  = 20   # seconds
 
 # ── Prompt ────────────────────────────────────────────────────────────────────
@@ -46,7 +46,7 @@ def _pil_to_b64(image: PILImage.Image) -> str:
 def validate_image(image: PILImage.Image, api_key: str | None = None) -> dict:
     """
     Validate whether *image* is a histopathology / medical image using
-    NVIDIA NIM (microsoft/phi-3.5-vision-instruct).
+    NVIDIA NIM (meta/llama-3.2-11b-vision-instruct).
 
     Args:
         image:   PIL Image to check.

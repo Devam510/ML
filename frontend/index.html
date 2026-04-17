@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- SEO -->
+  <title>OnchoScan — AI Cancer Detection System</title>
+  <meta name="description" content="OnchoScan: MobileNetV2-powered Invasive Ductal Carcinoma (IDC) detection with Grad-CAM explainability. Upload histopathology images for AI analysis."/>
+  <meta name="theme-color" content="#2563eb"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="/css/style.css"/>
+
+  <!-- Prevent theme flash: apply saved theme before page renders -->
+  <script>
+    (function(){
+      const t = localStorage.getItem('oncoscan_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+
+      <a class="navbar-brand" href="/" id="brand-link">
+        <div class="navbar-brand-icon">🧬</div>
+        OnchoScan
+      </a>
+
+      <ul class="navbar-nav">
+        <li><button class="nav-link active" data-tab="detect">🔬 Detect</button></li>
+        <li><button class="nav-link" data-tab="insights">📊 Model Insights</button></li>
+        <li><button class="nav-link" data-tab="mathviz">📐 Math Viz</button></li>
+        <li><button class="nav-link" data-tab="report">📄 Report</button></li>
+        <li><button class="nav-link" data-tab="about">ℹ️ About</button></li>
+      </ul>
+
+      <div class="navbar-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark/light mode" title="Toggle theme">🌙</button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ── Main content ────────────────────────────────────────────────── -->
+  <main class="page-wrap">
+    <div class="container">
+
+      <!-- Hero (shown on Detect tab only — rendered by JS) -->
+      <div id="hero-wrap">
+        <div class="hero">
+          <div class="hero-eyebrow">AI-Powered Medical Imaging</div>
+          <h1 class="hero-title">🧬 OnchoScan</h1>
+          <p class="hero-sub">
+            Invasive Ductal Carcinoma Detection &nbsp;·&nbsp;
+            MobileNetV2 &nbsp;·&nbsp; Grad-CAM Explainability
+          </p>
+          <div class="hero-stats">
+            <span class="hero-stat">📊 277,524 Images</span>
+            <span class="hero-stat">🤖 MobileNetV2</span>
+            <span class="hero-stat">🎯 73.7% Accuracy</span>
+            <span class="hero-stat">🔬 IDC Detection</span>
+            <span class="hero-stat">⚡ FastAPI + Grad-CAM</span>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <span>⚠️</span>
+          <span>
+            <strong>Medical Disclaimer:</strong> This tool is for educational &amp;
+            research purposes only. It is <strong>not</strong> a substitute for professional
+            medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+          </span>
+        </div>
+      </div>
+
+      <!-- Dynamic page content (swapped by router) -->
+      <div id="main-content"></div>
+
+    </div>
+  </main>
+
+  <!-- ── Toast container ─────────────────────────────────────────────── -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ── App scripts (ES modules) ───────────────────────────────────── -->
+  <!-- Plotly must load before app.js uses it -->
+  <script src="https://cdn.plot.ly/plotly-2.35.0.min.js" charset="utf-8"></script>
+  <script type="module" src="/js/app.js"></script>
+
+</body>
+</html>

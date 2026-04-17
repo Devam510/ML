@@ -1,1 +1,7 @@
-# Empty config.toml to restore native Streamlit functionality
+[theme]
+base                     = "light"
+primaryColor             = "#2563eb"
+backgroundColor          = "#f0f4ff"
+secondaryBackgroundColor = "#ffffff"
+textColor                = "#0f172a"
+font                     = "sans serif"
